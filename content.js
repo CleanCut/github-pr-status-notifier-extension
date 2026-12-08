@@ -211,6 +211,7 @@ function extensionImage(name) {
 
 function displayedIcon(parts, state) {
   if (state === "merged") return extensionImage("merged_icon.png");
+  if (state === "closed") return extensionImage("closed_icon.png");
   if (state !== "open" && state !== "draft") return null;
   const authors = reviewStatus(parts)?.authors ?? [];
   const human = authors.find((author) => isHuman(author) && author.avatarUrl);
