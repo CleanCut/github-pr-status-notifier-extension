@@ -2,7 +2,7 @@
   "manifest_version": 3,
   "name": "GitHub PR Approved Notifier",
   "version": "1.2",
-  "description": "Changes the tab icon when a GitHub pull request is approved, merged, or closed, or has review feedback waiting.",
+  "description": "Changes the tab icon when a GitHub pull request is a draft, approved, merged, or closed, or has review feedback waiting.",
   "content_scripts": [
     {
       "matches": ["https://github.com/*"],
@@ -19,6 +19,7 @@
     "resources": [
       "images/approved_icon.png",
       "images/closed_icon.png",
+      "images/draft_icon.png",
       "images/feedback_icon.png",
       "images/merged_icon.png"
     ],

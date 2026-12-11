@@ -213,7 +213,9 @@ function displayedIcon(parts, state) {
   if (state === "merged") return extensionImage("merged_icon.png");
   if (state === "closed") return extensionImage("closed_icon.png");
   if (state !== "open" && state !== "draft") return null;
+  // A draft still looks up its review status, which `noteReviewStatus` reloads the page from.
   const authors = reviewStatus(parts)?.authors ?? [];
+  if (state === "draft") return extensionImage("draft_icon.png");
   const human = authors.find((author) => isHuman(author) && author.avatarUrl);
   if (human) return new URL(human.avatarUrl, location.href).href;
   if (authors.length > 0) return extensionImage("feedback_icon.png");
@@ -415,7 +417,7 @@ function sync() {
   const href = displayedIcon(parts, state);
   if (href) return showExtensionIcon(href);
   showGitHubIcon();
-  if (state === "open" || state === "draft") noteStaleGitHubIcon(parts);
+  if (state === "open") noteStaleGitHubIcon(parts);
 }
 
 function watch() {
